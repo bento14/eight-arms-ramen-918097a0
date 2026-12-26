@@ -2,10 +2,11 @@
 """Eight Arms, One Ramen Pot entry.
 
 Ships one square illustration of a focused octopus chef running a busy
-ramen counter. The gate wants /output/entry.png to be a whole PNG or JPEG,
-at most 1 MiB, exactly 1024x1024. The shipped picture is JPEG-encoded so
-the detailed lantern-lit scene stays far under the size cap while keeping
-its warm colour and steam detail.
+ramen counter: headband on, sweat flying, every arm doing a different
+job over three steaming bowls. The gate wants /output/entry.png to be
+a whole PNG or JPEG, at most 1 MiB, exactly 1024x1024. The shipped
+picture is JPEG-encoded, which the gate allows, so the lantern-lit
+detail stays far under the size cap.
 """
 import os
 import struct
@@ -16,8 +17,16 @@ EDGE = 1024
 
 
 def png_dimensions(data):
-    """(width, height) if data starts as a PNG, else None."""
-    if len(data) < 24 or data[:8] != b"\x89PNG\r\n\x1a\n":
+    """(width, height) from IHDR if data is a *whole* PNG, else None.
+
+    Whole means the IEND chunk ends the file exactly: a PNG cut short
+    or padded with trailing bytes is rejected, matching the JPEG side.
+    """
+    if len(data) < 45 or data[:8] != b"\x89PNG\r\n\x1a\n":
+        return None
+    if data[12:16] != b"IHDR":
+        return None
+    if data[-12:] != b"\x00\x00\x00\x00IEND\xaeB`\x82":
         return None
     return struct.unpack(">II", data[16:24])
 
@@ -25,23 +34,22 @@ def png_dimensions(data):
 def jpeg_dimensions(data):
     """(width, height) for a *whole* JPEG, else None.
 
-    A header alone is not enough: the gate wants a complete picture, so
-    this also demands the end-of-image marker at the very end, a
-    start-of-scan segment, and header segment lengths that all land
-    inside the file. A truncated or padded file returns None.
+    The gate wants a complete picture, not a header: this demands the
+    start-of-image and end-of-image markers at the very ends, header
+    segment lengths that all land inside the file, a start-of-frame
+    segment carrying the size, and a start-of-scan segment after it.
+    A truncated or padded file returns None.
     """
     if len(data) < 4 or data[:2] != b"\xff\xd8" or data[-2:] != b"\xff\xd9":
         return None
     dims = None
-    saw_scan = False
     pos = 2
     while pos + 4 <= len(data):
         if data[pos] != 0xFF:
             return None  # header segments run contiguously up to the scan
         marker = data[pos + 1]
-        if marker == 0xDA:  # start of scan: entropy data follows to the EOI
-            saw_scan = True
-            break
+        if marker == 0xDA:  # start of scan: entropy data runs to the EOI
+            return dims
         if marker in (0x01, 0xD8) or 0xD0 <= marker <= 0xD9:
             pos += 2  # standalone markers carry no length field
             continue
@@ -54,17 +62,18 @@ def jpeg_dimensions(data):
             height, width = struct.unpack(">HH", data[pos + 5:pos + 9])
             dims = (width, height)
         pos += 2 + length
-    return dims if saw_scan else None
+    return None
 
 
 def check_picture(data, label):
+    """Raise SystemExit unless data passes the gate exactly."""
     if not data:
         raise SystemExit(f"{label}: empty file")
     if len(data) > MAX_BYTES:
         raise SystemExit(f"{label}: {len(data)} bytes is over the 1 MiB cap")
     dims = png_dimensions(data) or jpeg_dimensions(data)
     if dims is None:
-        raise SystemExit(f"{label}: not a recognisable PNG or JPEG")
+        raise SystemExit(f"{label}: not a whole PNG or JPEG")
     if dims != (EDGE, EDGE):
         raise SystemExit(f"{label}: {dims[0]}x{dims[1]}, expected 1024x1024")
     return dims
