@@ -1,35 +1,43 @@
-# Candidates — Eight Arms, One Ramen Pot
+# Concept comparison — Eight Arms, One Ramen Pot
 
-Judge brief, in order: (1) octopus chef + steaming ramen kitchen as clear
-subject, (2) dynamic storytelling — several tasks at once, bowls/steam/noodles
-moving, (3) character and humour, (4) warm kitchen lighting, (5) clarity and
-finish. Clutter for its own sake does not count.
+Judge order: octopus chef in a ramen kitchen first, then dynamic
+storytelling, character and humour, warm kitchen lighting, and
+clarity of finish. Three concepts were rendered and compared
+criterion by criterion, never on an aggregate impression.
 
-Three concepts generated with one locked style block (stylized 3D CGI
-animated-film look, soft rounded shapes, cinematic warm amber/teal light, no
-text), then scored on the actual renders:
+## A. Rush-hour conductor (shipped)
 
-- A. Rush-hour conductor — octopus large centre behind the counter, every arm
-  on a different job: ladling broth into the big pot, dripping noodle basket,
-  chopsticks looping noodles in a high arc, blank order ticket, cracking an
-  egg, sprinkling spring onions, finishing a bowl for the cat customer at the
-  counter's end, wiping sweat under a red hachimaki. Three steaming bowls,
-  lanterns, plain noren. Strongest on (2): cooking AND serving across a
-  bustling counter, exactly the brief; strong (3) focused squint + sweat;
-  strong (4). One flaw: the ladle floated with no arm holding it — fixed with
-  one targeted image edit that added a tentacle wrapped around the handle and
-  changed nothing else. WINNER (edited A).
-- B. One pot, eight arms, zero panic — close-up over a giant pot, arms
-  radiating like a sunburst, thumbs-up, puffed cheeks. Funniest face (3) and
-  cleanest thumbnail (5), but no counter service or customers, so the
-  "busy kitchen / serving" story (2) is thinner than A.
-- C. From the customers' side — cat and frog waiting at the counter, octopus
-  lifting noodles behind it. Warmest story, but the octopus is smaller, the
-  expression reads smug-cute rather than focused, fewer simultaneous tasks,
-  busier background: weaker (1), (2) and (5).
+The octopus stands centre frame behind the counter, red headband
+knotted, brow furrowed, sweat flying. Every arm holds a different
+job at the same instant: ladling broth, lifting the dripping noodle
+basket, looping noodles with chopsticks, holding the order ticket,
+cracking an egg, raining spring onions, finishing a bowl for the cat
+customer, and wiping its own brow. Three steaming bowls line the
+counter under paper lanterns. Storytelling and humour both read in
+one glance, and the warm light pools on the chef.
 
-Finishing on the winner: +3% colour, +2% contrast, light unsharp mask,
-1024x1024 JPEG-encoded entry.png (gate allows PNG or JPEG), 318751 bytes,
-well under 1 MiB. Verified full-size and at 256px thumbnail: octopus,
-headband, noodle arc, pot, bowls and lanterns all read at a glance; no text,
-no watermark.
+Weakness found in review: the ladle floated free of its tentacle.
+One targeted edit wrapped the tentacle around the handle, then a
+light finishing pass lifted colour and contrast. Verified at full
+size and as a small thumbnail: subject, bowls, and cat all survive.
+
+## B. Sunburst pot
+
+A low angle over one enormous glowing pot, arms radiating like sun
+rays, thumbs up, cheeks puffed. Warm, bold, and the cleanest
+thumbnail of the three, but the counter service vanished: no
+customers, no serving story, more mascot poster than rush hour.
+
+## C. Customer-side view
+
+Shot from the customer's seat, a cat and a frog waiting, bowls in
+the foreground, chef behind steam. The warmest story, yet the
+octopus shrank, its expression turned smug rather than focused, and
+the eight separate jobs blurred into one tangle. Clarity lost.
+
+## Verdict
+
+A wins the subject, storytelling, humour, and clarity criteria and
+ties B on warm light, so the edited A ships: one octopus, three
+bowls, lantern light, no text, no watermark, 1024x1024 and far
+under the 1 MiB gate as a JPEG-encoded entry.png.
